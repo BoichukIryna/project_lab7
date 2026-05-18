@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ласкаво просимо</h1>
+
+{% if current_user.is_authenticated %}
+    <p>Привіт, <strong>{{ current_user.username }}</strong>! 
+    {% if current_user.is_admin %}Ви маєте права адміністратора.{% endif %}
+    </p>
+{% endif %}
+
+<h2>Продукти:</h2>
+<ul>
+    {% for p in products %}
+    <li>{{ p.name }} - {{ p.price }} грн</li>
+    {% endfor %}
+</ul>
+
+{% if previous_page and previous_page != '/' %}
+    <p><small>🔙 Ви раніше були на сторінці: {{ previous_page }}</small></p>
+{% endif %}
+{% endblock %}

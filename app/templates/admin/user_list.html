@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Користувачі{% endblock %}
+
+{% block content %}
+<h1>👥 Управління користувачами</h1>
+<a href="{{ url_for('admin.dashboard') }}">← Адмін-панель</a>
+
+<table style="margin-top: 15px;">
+    <thead>
+        <tr>
+            <th>ID</th><th>Логін</th><th>Email</th><th>Роль</th>
+            <th>Клієнт</th><th>Зареєстрований</th><th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.client.role if user.client else '—' }}</td>
+            <td>{{ user.client.name if user.client else '—' }}</td>
+            <td>{{ user.created_on.strftime('%Y-%m-%d') }}</td>
+            <td>
+                {% if user.id != current_user.id %}
+                    <a href="{{ url_for('admin.user_toggle_admin', user_id=user.id) }}"
+                       onclick="return confirm('Змінити роль?')">
+                        {% if user.client and user.client.role == 'admin' %}⬇️ Зробити клієнтом{% else %}⬆️ Зробити адміном{% endif %}
+                    </a>
+                    |
+                    <a href="{{ url_for('admin.user_delete', user_id=user.id) }}"
+                       onclick="return confirm('Видалити?')">🗑️</a>
+                {% else %}
+                    <em>(ви)</em>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

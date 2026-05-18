@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Страхування життя та здоров'я{% endblock %}</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        nav a { margin-right: 15px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        .error { color: red; }
+        .success { color: green; }
+        .info { color: #0066cc; }
+        .warning { color: orange; }
+        .flash-messages { margin: 10px 0; }
+        .flash-msg { padding: 8px 12px; margin: 5px 0; border-radius: 4px; }
+        .flash-msg.success { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .flash-msg.error { background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .flash-msg.info { background: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        .flash-msg.warning { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; }
+        .user-info { float: right; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="user-info">
+        {% if current_user.is_authenticated %}
+            👤 <strong>{{ current_user.username }}</strong>
+            {% if current_user.is_admin %} [АДМІН]{% endif %}
+            | <a href="{{ url_for('auth.logout') }}">Вийти</a>
+        {% else %}
+            <a href="{{ url_for('auth.login') }}">Увійти</a> |
+            <a href="{{ url_for('auth.register') }}">Реєстрація</a>
+        {% endif %}
+    </div>
+
+    <nav>
+        <a href="{{ url_for('main.index') }}">Головна</a> |
+        <a href="{{ url_for('main.about') }}">Про нас</a> |
+        <a href="{{ url_for('main.contacts') }}">Контакти</a> |
+        <a href="{{ url_for('main.calculate', age=45) }}">Розрахунок</a>
+        {% if current_user.is_authenticated %}
+            | <a href="{{ url_for('main.contract_list') }}">Мої Договори</a>
+            {% if current_user.is_admin %}
+                | <a href="{{ url_for('main.client_list') }}">Клієнти</a>
+                | <a href="{{ url_for('main.product_list') }}">Продукти</a>
+                | <a href="{{ url_for('admin.dashboard') }}">⚙️ Адмін-панель</a>
+            {% endif %}
+        {% endif %}
+    </nav>
+    <hr>
+
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-msg {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <hr>
+    <footer>© 2026 Страхування життя та здоров'я</footer>
+</body>
+</html>

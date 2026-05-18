@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація{% endblock %}
+
+{% block content %}
+<h1>Реєстрація</h1>
+
+<form method="post" style="max-width: 400px;">
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.username.label }}<br>
+        {{ form.username(size=30) }}<br>
+        {% for e in form.username.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </p>
+
+    <p>
+        {{ form.email.label }}<br>
+        {{ form.email(size=30) }}<br>
+        {% for e in form.email.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </p>
+
+    <p>
+        {{ form.password.label }}<br>
+        {{ form.password(size=30) }}<br>
+        {% for e in form.password.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </p>
+
+    <p>
+        {{ form.password2.label }}<br>
+        {{ form.password2(size=30) }}<br>
+        {% for e in form.password2.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </p>
+
+    <p>{{ form.submit() }}</p>
+</form>
+
+<p>Вже є акаунт? <a href="{{ url_for('auth.login') }}">Увійти</a></p>
+{% endblock %}

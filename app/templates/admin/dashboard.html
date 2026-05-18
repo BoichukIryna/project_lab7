@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Адмін-панель{% endblock %}
+
+{% block content %}
+<h1>⚙️ Панель адміністратора</h1>
+<p>Вітаємо, <strong>{{ current_user.username }}</strong>!</p>
+
+<h2>📊 Статистика</h2>
+<table style="width: auto;">
+    <tr><th>Показник</th><th>Кількість</th></tr>
+    <tr><td>👥 Користувачів</td><td>{{ stats.users }}</td></tr>
+    <tr><td>🧑 Клієнтів</td><td>{{ stats.clients }}</td></tr>
+    <tr><td>📄 Договорів</td><td>{{ stats.contracts }}</td></tr>
+    <tr><td>✅ Активних договорів</td><td>{{ stats.active_contracts }}</td></tr>
+    <tr><td>🛡️ Страхових продуктів</td><td>{{ stats.products }}</td></tr>
+</table>
+
+<h2>🔧 Управління</h2>
+<p>
+    <a href="{{ url_for('admin.user_list') }}">👥 Управління користувачами</a> |
+    <a href="{{ url_for('main.client_list') }}">🧑 Клієнти</a> |
+    <a href="{{ url_for('main.contract_list') }}">📄 Всі договори</a> |
+    <a href="{{ url_for('main.product_list') }}">🛡️ Продукти</a>
+</p>
+
+<h2>🕐 Останні реєстрації</h2>
+<table>
+    <thead>
+        <tr><th>ID</th><th>Логін</th><th>Email</th><th>Роль</th><th>Зареєстрований</th></tr>
+    </thead>
+    <tbody>
+        {% for user in recent_users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.client.role if user.client else '—' }}</td>
+            <td>{{ user.created_on.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

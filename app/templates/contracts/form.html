@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Форма договору</h1>
+
+{% if current_user.is_admin %}
+    <p style="color: green;">Адмін можете створити договір для будь-якого клієнта.</p>
+{% else %}
+    <p>Ви створюєте договір для себе: <strong>{{ current_client.name if current_client }}</strong></p>
+{% endif %}
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    {% if not current_user.is_admin %}
+        <input type="hidden" name="client_id" value="{{ current_client.id if current_client }}">
+    {% endif %}
+
+    <p>{{ form.client_id.label }}<br>{{ form.client_id() }}</p>
+    <p>{{ form.contract_type.label }}<br>{{ form.contract_type() }}</p>
+    <p>{{ form.sum_insured.label }}<br>{{ form.sum_insured() }}
+        {% for e in form.sum_insured.errors %}<span class="error"> {{ e }}</span>{% endfor %}
+    </p>
+    <p>{{ form.monthly_premium.label }}<br>{{ form.monthly_premium() }}</p>
+    <p>{{ form.start_date.label }}<br>{{ form.start_date() }}</p>
+    <p>{{ form.end_date.label }}<br>{{ form.end_date() }}</p>
+    <p>{{ form.is_active.label }}<br>{{ form.is_active() }}</p>
+    <p>{{ form.products.label }}<br>{{ form.products() }}<br>
+    <small>Додаткові опції збільшать щомісячний платіж</small></p>
+
+    {{ form.submit() }}
+</form>
+
+<a href="{{ url_for('main.contract_list') }}">Назад</a>
+{% endblock %}
